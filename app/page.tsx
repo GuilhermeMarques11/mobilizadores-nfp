@@ -19,7 +19,7 @@ export default async function Home() {
     .single();
 
   if (profile?.role === 'admin') {
-    redirect('/admin/painel');
+    redirect('/admin/mobilizadores');
   }
 
   redirect('/painel');

@@ -20,7 +20,7 @@ export default async function AdminDashBoardLayout({
   if (user) {
     const { data } = await supabase
       .from('profiles')
-      .select('full_name, email, role')
+      .select('*')
       .eq('id', user.id)
       .single();
     profile = data;

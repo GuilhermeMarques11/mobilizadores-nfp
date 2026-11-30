@@ -12,6 +12,8 @@ import { NfpUploadCard } from './nfp-upload-card';
 import { NfpSummaryCard } from './nfp-summary-card';
 import { NfpEligibleTable } from './nfp-eligible-table';
 import { NfpInvestigationTable } from './nfp-investigation-table';
+import { saveNfpBatch } from '@/app/admin/motor-nfp/actions';
+import { Button } from '@/components/ui/button';
 
 interface NfpClientProps {
   baseRecords: NfpBaseCpfRecord[];
@@ -24,6 +26,7 @@ export function NfpClient({ baseRecords }: NfpClientProps) {
   const [result, setResult] = useState<NfpProcessResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
+  const [isSaving, setIsSaving] = useState(false);
 
   const canProcess = !!file && !isPending;
 
@@ -59,6 +62,25 @@ export function NfpClient({ baseRecords }: NfpClientProps) {
         );
       }
     });
+  };
+
+  const handleSave = async () => {
+    if (!result) return;
+    setIsSaving(true);
+    try {
+      const response = await saveNfpBatch(month, year, result);
+      if (response.success) {
+        alert('Lote salvo com sucesso! Acesse o histórico para ver.');
+        // Melhorias: limpar a tela ou redirecionar
+        //router.push('/admin/nfp/historico');
+      }
+    } catch (err) {
+      const message =
+        err instanceof Error ? err.message : 'Erro inesperado ao salvar.';
+      alert(message);
+    } finally {
+      setIsSaving(false);
+    }
   };
 
   return (
@@ -102,6 +124,18 @@ export function NfpClient({ baseRecords }: NfpClientProps) {
             />
           )}
         </>
+      )}
+
+      {result && (
+        <div className="flex justify-end pt-4">
+          <Button
+            onClick={handleSave}
+            disabled={isSaving}
+            className="cursor-pointer"
+          >
+            {isSaving ? 'Salvando...' : 'Confirmar e Salvar no Histórico'}
+          </Button>
+        </div>
       )}
     </div>
   );
