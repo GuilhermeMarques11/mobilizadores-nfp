@@ -2,6 +2,8 @@ import HeaderMobilizer from '@/components/mobilizer/header-mobilizer';
 import { createClient } from '@/lib/supabase/server';
 import { connection } from 'next/server';
 
+export const instant = false;
+
 export default async function DashboardLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
@@ -16,7 +18,7 @@ export default async function DashboardLayout({
   if (user) {
     const { data } = await supabase
       .from('profiles')
-      .select('full_name, email, role')
+      .select('*')
       .eq('id', user.id)
       .single();
     profile = data;

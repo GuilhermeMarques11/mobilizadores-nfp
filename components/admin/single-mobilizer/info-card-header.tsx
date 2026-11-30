@@ -1,14 +1,20 @@
 import { getInitials, statusName, statusStyles } from '@/lib/utils';
 import { UserProps } from '@/types/user';
+import ToggleAdminButton from '../toggle-admin-button';
 
-type InfoCardHeaderProps = Pick<UserProps['profile'], 'full_name' | 'status'>;
+type InfoCardHeaderProps = Pick<
+  UserProps['profile'],
+  'id' | 'full_name' | 'status' | 'role'
+>;
 
 export default function InfoCardHeader({
+  id,
   full_name,
   status,
+  role,
 }: InfoCardHeaderProps) {
   return (
-    <div className="flex items-center gap-4 p-6">
+    <div className="flex items-center justify-between gap-4 p-6">
       <span className="grid h-16 w-16 shrink-0 place-items-center rounded-full bg-[#6B6B38] text-xl font-extrabold text-white">
         {getInitials(full_name)}
       </span>
@@ -32,6 +38,12 @@ export default function InfoCardHeader({
         ) : status === 'PENDING' ? (
           <p className="mt-1 text-yellow-600">Aguardando aprovação</p>
         ) : null}
+      </div>
+      <div>
+        <ToggleAdminButton
+          targetUserId={id}
+          currentRole={role || 'mobilizador'}
+        />
       </div>
     </div>
   );

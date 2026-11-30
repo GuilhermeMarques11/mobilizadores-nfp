@@ -36,7 +36,7 @@ export async function login(
   const userRole = profile?.role;
 
   if (userRole === 'admin') {
-    redirect('/admin/painel');
+    redirect('/admin/mobilizadores');
   } else {
     redirect('/painel');
   }

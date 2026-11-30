@@ -45,7 +45,9 @@ export async function proxy(request: NextRequest) {
 
     // Regra para Admin: Se form admin, não pode acessar rotas de mobilizador (redirecionar para o /admin)
     if (userRole === 'admin' && isMobilizerRoute) {
-      return NextResponse.redirect(new URL('/admin/painel', request.url));
+      return NextResponse.redirect(
+        new URL('/admin/mobilizadores', request.url),
+      );
     }
 
     // Regra para Mobilizador/Outros: Se tentar acessar a rota de admin sem ser admin, bloqueia

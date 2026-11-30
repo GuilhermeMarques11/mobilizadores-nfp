@@ -12,7 +12,7 @@ export default async function InfoCard({ id }: InfoCardProps) {
   const supabase = await createClient();
   const { data: profile } = await supabase
     .from('profiles')
-    .select('full_name, status, email, phone, city, created_at')
+    .select('id, full_name, status, email, phone, city, role, created_at')
     .eq('id', id)
     .single();
 
@@ -22,7 +22,12 @@ export default async function InfoCard({ id }: InfoCardProps) {
 
   return (
     <section className="overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white shadow-sm">
-      <InfoCardHeader full_name={profile.full_name} status={profile.status} />
+      <InfoCardHeader
+        id={profile.id}
+        full_name={profile.full_name}
+        status={profile.status}
+        role={profile.role}
+      />
       <InfoCardGrid
         email={profile.email}
         phone={profile.phone}
