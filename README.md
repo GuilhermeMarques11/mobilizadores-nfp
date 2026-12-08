@@ -2,8 +2,9 @@
 
 Plataforma completa para gestão de mobilizadores e automação do processamento de comissões da Nota Fiscal Paulista (NFP).
 
-[**Acesse o projeto ao vivo aqui**]([https://seu-link-na-vercel.vercel.app](https://mobilizadores-nfp.vercel.app/))
-*E-mail para teste: `admin@teste.com` | Senha: `123456`*
+[🚀 **Acesse o projeto ao vivo aqui**]([https://seu-link-na-vercel.vercel.app](https://mobilizadores-nfp.vercel.app/))
+*Acesso de teste de Administrador: `admin@teste.com` | Senha: `1234567`*
+*Acesso de teste de Mobilizador: `mobilizador@teste.com` | Senha: `1234567`*
 
 ---
 
