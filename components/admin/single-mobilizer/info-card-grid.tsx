@@ -39,7 +39,9 @@ export default function InfoCardGrid({
         </span>
         <div>
           <dt className="text-sm text-gray-500">Telefone</dt>
-          <dd className="font-semibold text-gray-900">{maskPhone(phone)}</dd>
+          <dd className="font-semibold text-gray-900">
+            {maskPhone(phone || '')}
+          </dd>
         </div>
       </Link>
 

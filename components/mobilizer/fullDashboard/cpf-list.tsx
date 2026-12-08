@@ -22,6 +22,7 @@ export default async function CpfList() {
                   cpf_status={cpf.cpf_status}
                   created_at={cpf.created_at}
                   key={cpf.id}
+                  user_id={cpf.user_id}
                 />
               ))}
             </ul>
